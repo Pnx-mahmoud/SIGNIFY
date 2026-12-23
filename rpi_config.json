@@ -1,0 +1,15 @@
+{
+  "platform": "Signify",
+  "discovery_mode": "auto",
+  "service_type": "_signify._tcp.local.",
+  "service_name": "Signify Main Server",
+  "mdns_hostname": "signify-server.local",
+  "health_endpoint": "/health",
+  "ws_path": "/ws/stream",
+  "server_ip": "10.32.150.172",
+  "server_port": 8000,
+  "server_url": "ws://10.32.150.172:8000/ws/stream",
+  "http_url": "http://10.32.150.172:8000",
+  "updated_at": "2026-12-23 08:13:17",
+  "autostart_instructions": "Run: sudo bash setup_rpi_autostart.sh (mDNS auto-discovery active; no manual IP required)"
+}

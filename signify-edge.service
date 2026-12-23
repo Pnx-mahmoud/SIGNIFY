@@ -1,0 +1,20 @@
+[Unit]
+Description=Signify - Raspberry Pi 4 Direct Camera Streamer (Alias Template - Prefer signify-streamer.service)
+After=network-online.target avahi-daemon.service time-sync.target
+Wants=network-online.target avahi-daemon.service
+
+[Service]
+Type=simple
+User=pi
+Group=video
+WorkingDirectory=/home/pi/signify
+EnvironmentFile=-/etc/signify/streamer.conf
+ExecStart=/usr/bin/python3 /home/pi/signify/rpi_edge_streamer.py
+Restart=always
+RestartSec=3s
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

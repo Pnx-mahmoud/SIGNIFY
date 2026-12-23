@@ -1,0 +1,136 @@
+========================================================================================
+SIGNIFY INDEPENDENT AI MODEL & RECOGNITION PIPELINE EVALUATION REPORT
+========================================================================================
+Evaluated At         : 2026-12-23 01:24:23
+Model Checkpoint     : D:\New folder (2)\app\models\asl_classifier_improved_v3.joblib
+Checkpoint SHA-256   : bb8bdf294855eb26329dfb92b8c45e48b5fb9723c396482f592bbafc2536d909
+Architecture         : sklearn.neural_network._multilayer_perceptron.MLPClassifier hidden=[256, 128, 64]
+Activation / Output  : relu / softmax
+Input -> Output Dim  : 106 -> 45 (45 classes)
+Total Parameters     : 71,469
+Weights Unmodified   : True (verified via pre/post SHA-256 fingerprint)
+
+----------------------------------------------------------------------------------------
+1. INDEPENDENT TEST DATASET VERIFICATION
+----------------------------------------------------------------------------------------
+Dataset Path         : D:\New folder (2)\data\independent_test_split.npz
+Dataset SHA-256      : abc14898fda3f8a4e7e2568aa368bda84824a13b94ee8c9c2f544780e3a1f9b8
+Total Samples        : 1257 (Feature Dim: 106, Dtype: float32)
+Sample Breakdown     : 857 genuine (442 static, 415 dynamic) + 400 negative ('no_sign')
+Expected / Present   : 45 expected / 45 present
+Missing Classes      : None (all expected classes present)
+Unknown Labels       : None
+NaN / Inf Values     : 0 / 0
+Test Augmentation    : False
+Unique Vectors       : 1167 / 1257 (internal duplicates: 90)
+Leakage Check        : X_train.npy -> SKIPPED (shape [4064, 86] != dim 106; raw landmarks vs 106-dim features)
+
+========================================================================================
+2. TEST A — STANDALONE CLASSIFIER EVALUATION (RAW PRODUCTION MLP)
+========================================================================================
+Overall Accuracy (45 classes) : 77.01% (0.770088)
+Macro Precision               : 82.32% (0.823232)
+Macro Recall                  : 91.87% (0.918657)
+Macro F1-Score                : 83.40% (0.834040)
+Weighted Precision            : 83.72% (0.837166)
+Weighted Recall               : 77.01% (0.770088)
+Weighted F1-Score             : 76.63% (0.766289)
+
+Subset Breakdown (Classifier Only):
+  - Static Genuine Signs      : 98.42%
+  - Dynamic Genuine Frames    : 35.42%
+  - All Genuine Signs (44 cls): 67.91% (Macro F1: 85.70%)
+  - Negative ('no_sign')      : 96.50%
+Inference Latency             : mean=0.2096 ms | p50=0.1934 ms | p95=0.2751 ms | max=15.4118 ms (4770.8 FPS)
+
+Top Misclassifications (True -> Predicted : Count):
+  - asl_no          -> asl_yes         : 71
+  - asl_hello       -> asl_7           : 50
+  - asl_hello       -> asl_0           : 28
+  - asl_thank_you   -> asl_please      : 28
+  - asl_help        -> asl_please      : 23
+  - asl_help        -> no_sign         : 22
+  - asl_hello       -> asl_thank_you   : 10
+  - asl_no          -> asl_help        : 8
+  - asl_no          -> asl_goodbye     : 5
+  - asl_help        -> asl_yes         : 4
+  - asl_goodbye     -> asl_hello       : 3
+  - asl_help        -> asl_0           : 3
+  - asl_1           -> asl_yes         : 2
+  - asl_goodbye     -> asl_sorry       : 2
+  - asl_hello       -> asl_1           : 2
+
+Detailed Per-Class Classification Report (scikit-learn):
+               precision    recall  f1-score   support
+
+        asl_0     0.4833    0.9355    0.6374        31
+        asl_1     0.8788    0.9355    0.9062        31
+        asl_2     1.0000    1.0000    1.0000        27
+        asl_3     1.0000    0.9750    0.9873        40
+        asl_4     1.0000    1.0000    1.0000        36
+        asl_5     0.9762    1.0000    0.9880        41
+        asl_6     0.9697    1.0000    0.9846        32
+        asl_7     0.3855    1.0000    0.5565        32
+        asl_8     1.0000    0.9429    0.9706        35
+        asl_9     1.0000    1.0000    1.0000        41
+        asl_a     0.8000    1.0000    0.8889         4
+        asl_b     1.0000    1.0000    1.0000         4
+        asl_c     0.8000    1.0000    0.8889         4
+        asl_d     1.0000    1.0000    1.0000         4
+        asl_e     0.6667    1.0000    0.8000         4
+        asl_f     0.8000    1.0000    0.8889         4
+        asl_g     1.0000    1.0000    1.0000         4
+  asl_goodbye     0.8333    0.8108    0.8219        37
+        asl_h     1.0000    1.0000    1.0000         4
+    asl_hello     0.4444    0.0417    0.0762        96
+     asl_help     0.3077    0.0678    0.1111        59
+        asl_i     1.0000    1.0000    1.0000         4
+        asl_j     0.5000    1.0000    0.6667         4
+        asl_k     1.0000    1.0000    1.0000         4
+        asl_l     1.0000    1.0000    1.0000         4
+        asl_m     1.0000    1.0000    1.0000         4
+        asl_n     1.0000    1.0000    1.0000         4
+       asl_no     1.0000    0.4940    0.6614       168
+        asl_o     1.0000    1.0000    1.0000         4
+        asl_p     1.0000    1.0000    1.0000         4
+   asl_please     0.0727    1.0000    0.1356         4
+        asl_q     1.0000    1.0000    1.0000         4
+        asl_r     1.0000    1.0000    1.0000         4
+        asl_s     1.0000    1.0000    1.0000         4
+    asl_sorry     0.6667    1.0000    0.8000         4
+        asl_t     1.0000    1.0000    1.0000         4
+asl_thank_you     0.3333    0.1714    0.2264        35
+        asl_u     0.6667    1.0000    0.8000         4
+        asl_v     1.0000    1.0000    1.0000         4
+        asl_w     0.8000    1.0000    0.8889         4
+        asl_x     1.0000    1.0000    1.0000         4
+        asl_y     1.0000    1.0000    1.0000         4
+      asl_yes     0.0476    1.0000    0.0909         4
+        asl_z     0.6667    1.0000    0.8000         4
+      no_sign     0.9461    0.9650    0.9554       400
+
+     accuracy                         0.7701      1257
+    macro avg     0.8232    0.9187    0.8340      1257
+ weighted avg     0.8372    0.7701    0.7663      1257
+
+========================================================================================
+3. TEST B — FULL RECOGNITION PIPELINE EVALUATION (N = 852 COMPLETE PROTOTYPE TRIALS)
+   (MLP + SignValidationLayer + TemporalSignStabilizer + SignBoundaryDetector)
+========================================================================================
+Trial Breakdown                         : 442 static + 10 dynamic sequences + 400 negative = 852 trials
+Overall Recognition Accuracy            : 98.24% (837/852)
+Genuine Sign Acceptance Rate            : 98.23% (444/452)
+False Acceptance Rate (FAR, idle/neg)   : 1.25% (5/400)
+Negative Rejection Rate                 : 98.75% (395/400)
+False Rejection Rate (FRR, genuine)     : 1.77% (8/452)
+Recognition Accuracy (All Genuine)      : 97.79% (442/452)
+Recognition Accuracy (Accepted Genuine) : 99.55% (442/444)
+Static Signs Accuracy (All / Accepted)  : 97.74% (432/442) / 99.54% (432/434)
+Dynamic Sequences Accuracy              : 100.00% (10/10)
+Pipeline Macro P / R / F1 (45 classes)  : 97.91% / 99.31% / 98.43%
+Pipeline Weighted F1 (852 trials)       : 98.28%
+
+Pipeline Recognition Compute Latency:
+  - Single-Frame (MLP + Validation)     : mean=0.2397 ms | p50=0.2277 ms | p95=0.3340 ms (4172.7 FPS)
+  - Dynamic 12-Frame Sequence Compute   : mean=8.9313 ms | p50=8.8684 ms | p95=9.4811 ms
+========================================================================================

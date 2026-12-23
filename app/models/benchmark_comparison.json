@@ -1,0 +1,28 @@
+{
+  "v1_backup": {
+    "version": "v1_backup",
+    "classes_count": 44,
+    "expected_dim": 106,
+    "file_size_kb": 791.185546875,
+    "load_time_ms": 40.97550000005867,
+    "latency_mean_ms": 0.11184079999929963,
+    "latency_p50_ms": 0.10465000013937242,
+    "latency_p95_ms": 0.14493499925265493,
+    "latency_p99_ms": 0.21963700048218013,
+    "real_human_accuracy": 2.4333719582850524,
+    "mean_confidence": 0.8379561561111227
+  },
+  "v2_scratch": {
+    "version": "v2_scratch",
+    "classes_count": 44,
+    "expected_dim": 106,
+    "file_size_kb": 853.533203125,
+    "load_time_ms": 2.2035000001778826,
+    "latency_mean_ms": 0.12625999998363113,
+    "latency_p50_ms": 0.11799999992945231,
+    "latency_p95_ms": 0.1630599997042736,
+    "latency_p99_ms": 0.2538110000296,
+    "real_human_accuracy": 99.88412514484357,
+    "mean_confidence": 0.9994640184581487
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-28 14:20:19",
+  "test_dataset": "data/independent_test_split.npz",
+  "total_test_samples": 1257,
+  "original_baseline": {
+    "system_name": "Original System (v2_scratch)",
+    "model_version": "v2_scratch",
+    "has_validation_layer": false,
+    "total_test_samples": 1257,
+    "genuine_samples": 857,
+    "negative_samples": 400,
+    "genuine_accuracy": 0.5612602100350058,
+    "genuine_macro_f1": 0.8049833679357531,
+    "genuine_weighted_f1": 0.4695613410897893,
+    "static_sign_accuracy": 1.0,
+    "dynamic_sign_accuracy": 0.09397590361445783,
+    "false_acceptance_rate_far": 1.0,
+    "false_rejection_rate_frr": 0.0,
+    "mean_latency_ms": 0.104,
+    "throughput_fps": 9657.2
+  },
+  "improved_system": {
+    "system_name": "Improved System (v3_improved + SignValidationLayer)",
+    "model_version": "v3_improved",
+    "has_validation_layer": true,
+    "total_test_samples": 1257,
+    "genuine_samples": 857,
+    "negative_samples": 400,
+    "genuine_accuracy": 0.9778761061946902,
+    "overall_macro_f1": 0.7979276926196684,
+    "overall_weighted_f1": 0.7491900194701098,
+    "static_sign_accuracy": 0.9773755656108597,
+    "dynamic_sign_accuracy": 1.0,
+    "false_acceptance_rate_far": 0.0125,
+    "negative_rejection_rate": 0.9775,
+    "false_rejection_rate_frr": 0.24154025670945156,
+    "mean_latency_ms": 0.143,
+    "throughput_fps": 6976.8
+  },
+  "summary": {
+    "far_reduction_pct": 98.75,
+    "negative_rejection_rate_pct": 97.75,
+    "genuine_accuracy_pct": 97.79,
+    "latency_ms": 0.143
+  }
+}

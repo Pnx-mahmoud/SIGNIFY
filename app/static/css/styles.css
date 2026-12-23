@@ -1,0 +1,499 @@
+/* Custom Styling & Modern Design System for Smart ASL Learning Platform */
+
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --accent-purple: #8b5cf6;
+}
+
+/* Smooth transitions (targeted properties only — avoids layout thrashing) */
+.transition-all-fast {
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-all-medium {
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Feedback Glow Effects */
+.glow-success {
+  box-shadow: 0 0 35px rgba(16, 185, 129, 0.55), inset 0 0 15px rgba(16, 185, 129, 0.2);
+  border-color: #10b981 !important;
+}
+
+.glow-warning {
+  box-shadow: 0 0 35px rgba(245, 158, 11, 0.5), inset 0 0 15px rgba(245, 158, 11, 0.15);
+  border-color: #f59e0b !important;
+}
+
+.glow-danger {
+  box-shadow: 0 0 35px rgba(239, 68, 68, 0.55), inset 0 0 15px rgba(239, 68, 68, 0.2);
+  border-color: #ef4444 !important;
+}
+
+/* Video Mirroring for True Natural Selfie Camera Experience */
+.video-mirrored {
+  transform: scaleX(-1);
+  -webkit-transform: scaleX(-1);
+}
+
+/* Glassmorphism Accents (GPU-friendly translucent surfaces without per-frame backdrop-blur stalls) */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+.glass-toolbar {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.94) 100%);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+}
+
+.curriculum-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 180px;
+}
+
+.glass-card:hover {
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.8), 0 0 15px rgba(59, 130, 246, 0.15);
+}
+
+/* Modern Card Glow Highlight */
+.card-active {
+  border-color: #3b82f6 !important;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.35) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25) !important;
+}
+
+.card-completed {
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+/* Shimmer on active targets */
+@keyframes neon-pulse {
+  0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.9)); }
+}
+
+.neon-glow {
+  animation: neon-pulse 2.4s ease-in-out infinite;
+}
+
+/* Pause all CSS keyframe animations inside hidden tabs/overlays to prevent 144Hz off-screen style recalcs */
+.hidden,
+.hidden * {
+  animation: none !important;
+}
+
+/* Pulsing radar dot for live stream */
+.live-pulse {
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.9; }
+}
+
+/* Dynamic Motion Arrow Dash Animation for Dynamic SVG Guides */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.motion-arrow-animated {
+  stroke-dasharray: 6 3;
+  animation: dash-flow 1.2s linear infinite;
+}
+
+/* Modal Animations */
+@keyframes modal-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-scale-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes celebrate-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 45px rgba(16, 185, 129, 0.7);
+  }
+}
+
+.animate-celebrate {
+  animation: celebrate-pulse 2s ease-in-out infinite;
+}
+
+/* Tab Navigation Styles */
+.tab-nav-btn {
+  color: #94a3b8;
+  background: transparent;
+  transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.tab-nav-btn:hover {
+  color: #f1f5f9;
+  background: rgba(30, 41, 59, 0.6);
+}
+
+.tab-nav-btn.active {
+  color: #ffffff !important;
+  background: #2563eb !important;
+  box-shadow: 0 4px 15px -2px rgba(37, 99, 235, 0.45);
+}
+
+/* Tab Panes */
+.tab-pane {
+  animation: fadeInPane 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInPane {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Status Badges */
+.badge-status-not-started {
+  background: rgba(30, 41, 59, 0.8);
+  color: #94a3b8;
+  border: 1px solid rgba(71, 85, 105, 0.4);
+}
+
+.badge-status-in-progress {
+  background: rgba(120, 53, 15, 0.4);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.badge-status-completed {
+  background: rgba(6, 78, 59, 0.6);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  font-weight: 700;
+}
+
+/* Camera States */
+.camera-status-inactive {
+  background-color: #64748b !important;
+}
+
+.camera-status-initializing {
+  background-color: #f59e0b !important;
+  animation: pulse-ring 1.2s infinite;
+}
+
+.camera-status-ready {
+  background-color: #10b981 !important;
+}
+
+.camera-status-error {
+  background-color: #ef4444 !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Responsive 16:9 Widescreen Camera Stage (Preserves full video via object-fit: contain without stretching/cropping) */
+.camera-stage-frame {
+  width: min(100%, calc(var(--stage-max-h, 540px) * 16 / 9));
+  max-width: 100%;
+  max-height: var(--stage-max-h, 540px);
+  aspect-ratio: 16 / 9;
+  margin-left: auto;
+  margin-right: auto;
+  contain: layout style paint;
+}
+
+#camera-stage {
+  --stage-max-h: clamp(280px, 60vh, 540px);
+}
+
+#trans-camera-stage {
+  --stage-max-h: clamp(300px, 64vh, 560px);
+}
+
+#trans-camera-stage.cinema-stage-active {
+  --stage-max-h: clamp(340px, 74vh, 680px);
+}
+
+/* Live Media Layer Stacking: Video (z-0) -> Subtle Ghost Guide (z-10) -> Skeleton (z-25) */
+#rpi-video-canvas,
+#trans-rpi-video-canvas,
+#rpi-video-frame,
+#webcam-video,
+#trans-rpi-video-frame,
+#trans-webcam-video {
+  z-index: 0;
+  opacity: 1;
+  object-position: center center;
+}
+
+#landmark-canvas,
+#trans-landmark-canvas {
+  z-index: 25;
+  pointer-events: none;
+  object-position: center center;
+}
+
+/* Ghost Hand Silhouette Overlay & Trajectory Animations */
+#ghost-overlay {
+  pointer-events: none;
+  z-index: 10;
+}
+
+#ghost-overlay svg {
+  max-width: 52%;
+  max-height: 52%;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
+  stroke: rgba(56, 189, 248, 0.85);
+  opacity: 0.28;
+  animation: ghost-breathing 3.2s ease-in-out infinite;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Keep SVG callout labels out of live camera video (shown in Panel A Visual Guide instead) */
+#ghost-overlay svg text,
+#ghost-overlay svg circle[fill="#34d399"] {
+  display: none;
+}
+
+#ghost-overlay svg path[fill*="rgba"],
+#ghost-overlay svg rect[fill*="rgba"],
+#ghost-overlay svg circle[fill*="rgba"] {
+  fill: rgba(56, 189, 248, 0.04) !important;
+}
+
+#ghost-overlay.anim-ghost-replay svg {
+  opacity: 0.65;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.75));
+}
+
+#simulation-ghost-container svg {
+  max-width: 95%;
+  max-height: 95%;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85));
+  stroke: #38bdf8;
+  opacity: 0.90;
+  animation: ghost-breathing 2.8s ease-in-out infinite;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes ghost-breathing {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(1.02);
+  }
+}
+
+#simulation-ghost-container svg {
+  animation-name: sim-ghost-breathing;
+}
+
+@keyframes sim-ghost-breathing {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+/* Dynamic Sign Trajectory Animations */
+@keyframes ghost-traj-nod {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(14px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(14px); }
+}
+
+@keyframes ghost-traj-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg) translateX(-8px); }
+  75% { transform: rotate(15deg) translateX(8px); }
+}
+
+@keyframes ghost-traj-j {
+  0% { transform: translate(0, -10px); }
+  45% { transform: translate(0, 16px); }
+  70% { transform: translate(-18px, 12px) rotate(-18deg); }
+  100% { transform: translate(-22px, -4px) rotate(-28deg); }
+}
+
+@keyframes ghost-traj-z {
+  0% { transform: translate(-16px, -12px); }
+  33% { transform: translate(16px, -12px); }
+  66% { transform: translate(-16px, 14px); }
+  100% { transform: translate(16px, 14px); }
+}
+
+@keyframes ghost-traj-sweep {
+  0% { transform: translate(-8px, -4px) scale(0.96); opacity: 0.75; }
+  50% { transform: translate(12px, 8px) scale(1.04); opacity: 1; }
+  100% { transform: translate(-8px, -4px) scale(0.96); opacity: 0.75; }
+}
+
+@keyframes ghost-traj-circle {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, 6px); }
+  50% { transform: translate(0, 12px); }
+  75% { transform: translate(-10px, 6px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes ghost-traj-lift {
+  0%, 100% { transform: translateY(8px); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes ghost-traj-tap {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(0.92); }
+  50% { transform: scale(1); }
+  70% { transform: scale(0.92); }
+}
+
+@keyframes ghost-traj-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg) translateX(-6px); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(14deg) translateX(6px); }
+}
+
+@keyframes ghost-traj-flick {
+  0%, 100% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(4px) scale(0.96); }
+  45% { transform: translateY(-16px) scale(1.05); }
+  65% { transform: translateY(0) scale(1); }
+  80% { transform: translateY(-16px) scale(1.05); }
+}
+
+@keyframes ghost-traj-pinch {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scaleX(0.88) scaleY(0.94); }
+  50% { transform: scale(1); }
+  75% { transform: scaleX(0.88) scaleY(0.94); }
+}
+
+@keyframes ghost-traj-dip {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(12px) rotateX(25deg); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(12px) rotateX(25deg); }
+}
+
+@keyframes ghost-traj-pullback {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+  35% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  65% { transform: translate(16px, 12px) scale(0.88); opacity: 1; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+}
+
+@keyframes ghost-traj-palmtap {
+  0%, 100% { transform: translateY(-8px); }
+  35% { transform: translateY(14px); }
+  50% { transform: translateY(8px); }
+  70% { transform: translateY(14px); }
+  85% { transform: translateY(-8px); }
+}
+
+@keyframes ghost-traj-twist-in {
+  0% { transform: rotateY(0deg) rotateZ(0deg); }
+  30% { transform: rotateY(0deg) rotateZ(0deg); }
+  60% { transform: rotateY(45deg) rotateZ(-20deg) translateX(-12px); }
+  100% { transform: rotateY(0deg) rotateZ(0deg); }
+}
+
+@keyframes ghost-traj-flap {
+  0%, 100% { transform: rotateX(0deg) scale(1); }
+  25% { transform: rotateX(30deg) scale(0.92); }
+  50% { transform: rotateX(0deg) scale(1); }
+  75% { transform: rotateX(30deg) scale(0.92); }
+}
+
+@keyframes ghost-replay-glow {
+  0% {
+    filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.75)) brightness(1.15);
+    transform: scale(1.04);
+  }
+  100% {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35)) brightness(1);
+    transform: scale(1);
+  }
+}
+
+.anim-ghost-static { animation: ghost-breathing 2.4s ease-in-out infinite !important; }
+.anim-ghost-nod { animation: ghost-traj-nod 2s ease-in-out infinite !important; }
+.anim-ghost-wave { animation: ghost-traj-wave 1.8s ease-in-out infinite !important; }
+.anim-ghost-j { animation: ghost-traj-j 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite !important; }
+.anim-ghost-z { animation: ghost-traj-z 2.4s ease-in-out infinite !important; }
+.anim-ghost-sweep { animation: ghost-traj-sweep 2.2s ease-in-out infinite !important; }
+.anim-ghost-circle { animation: ghost-traj-circle 2.2s linear infinite !important; }
+.anim-ghost-lift { animation: ghost-traj-lift 2s ease-in-out infinite !important; }
+.anim-ghost-tap { animation: ghost-traj-tap 1.6s ease-in-out infinite !important; }
+.anim-ghost-wiggle { animation: ghost-traj-wiggle 1.5s ease-in-out infinite !important; }
+.anim-ghost-flick { animation: ghost-traj-flick 1.4s ease-in-out infinite !important; }
+.anim-ghost-pinch { animation: ghost-traj-pinch 1.5s ease-in-out infinite !important; }
+.anim-ghost-dip { animation: ghost-traj-dip 1.6s ease-in-out infinite !important; }
+.anim-ghost-pullback { animation: ghost-traj-pullback 2.2s ease-in-out infinite !important; }
+.anim-ghost-palmtap { animation: ghost-traj-palmtap 1.8s ease-in-out infinite !important; }
+.anim-ghost-twist-in { animation: ghost-traj-twist-in 1.8s ease-in-out infinite !important; }
+.anim-ghost-flap { animation: ghost-traj-flap 1.6s ease-in-out infinite !important; }
+.anim-ghost-replay { animation: ghost-replay-glow 1.2s ease-out !important; }
+
+
